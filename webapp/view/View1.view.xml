@@ -1,0 +1,74 @@
+<mvc:View
+    controllerName="batchoperations.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified">
+
+    <Page id="page" title="Batch Operations">
+        <content>
+
+            <!-- FileUploader -->
+            <u:FileUploader
+                id="fileUploader"
+                name="uploadFile"
+                change=".onFileChange"
+                placeholder="Choose Excel file"
+                width="100%"
+                tooltip="Upload Excel file" />
+
+            <!-- Submit Button -->
+            <Button
+                text="Submit Batch Request"
+                type="Emphasized"
+                press=".onSubmitBatchReq"
+                class="sapUiSmallMarginTop sapUiSmallMarginBottom" />
+
+            <!-- Table -->
+            <Table
+                id="dataTable"
+                inset="false"
+                items="{
+                    path: 'batchModel>/aEmployees'
+                }">
+
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Uploaded Employee Data" level="H2" />
+                    </Toolbar>
+                </headerToolbar>
+
+                  <columns>
+                
+                <Column width="10rem"><Text text="Employee Id" /></Column>
+                <Column width="10rem"><Text text="Name" /></Column>
+                <Column width="10rem"><Text text="Designation" /></Column>
+                <Column width="10rem"><Text text="Skill" /></Column>
+                <Column width="15rem"><Text text="Email" /></Column>
+                <Column width="10rem"><Text text="Phone" /></Column>
+                <Column width="10rem"><Text text="Salary" /></Column>
+                <Column width="10rem"><Text text="Date of Joining" /></Column>
+                <Column width="4rem"><Text text="Rating" /></Column>
+                <Column width="10rem"><Text text="Status" /></Column>
+            </columns>
+
+                <items>
+                    <ColumnListItem >
+        <cells>
+            <Text text="{Empid}" id="createid" />
+            <Text text="{path:'Name',formatter:'.f.formatName'}" /> 
+            <Text text="{Desig}" />
+            <ObjectStatus text="{Skill}" state="{path:'Skill',formatter:'.f.colorSkill'}" />
+            <Text text="{Email}" />
+            <Text text="{Phone}" />
+            <Text text="{Salary}" />
+            <Text text="{path:'Doj',formatter:'.f.formatDate'}" />
+            <Text text="{Rating}" />
+            <ObjectStatus text="{Status}" state="{path:'Status',formatter:'.f.colorStatus'}" />
+        </cells>
+    </ColumnListItem>
+                </items>
+            </Table>
+
+        </content>
+    </Page>
+</mvc:View> 
